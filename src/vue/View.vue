@@ -32,9 +32,9 @@
 
 <script setup lang="ts">
 import { computed, ref, watch, nextTick } from "vue";
-import { marked } from "marked";
 import type { ToolResult } from "gui-chat-protocol";
 import type { MarkdownToolData } from "../core/types";
+import { renderMarkdown } from "./renderMarkdown";
 
 const props = defineProps<{
   selectedResult: ToolResult<MarkdownToolData>;
@@ -56,7 +56,7 @@ const renderedHtml = computed(() => {
     console.error("No markdown data in result:", props.selectedResult);
     return "";
   }
-  return marked(props.selectedResult.data.markdown);
+  return renderMarkdown(props.selectedResult.data.markdown);
 });
 
 // Watch for scroll requests from viewState
