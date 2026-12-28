@@ -9,6 +9,8 @@ const markdown = [
   '<img src="x" onerror="run()">',
   "<script>run()</script>",
   '<iframe src="https://example.com/"></iframe>',
+  "<style>body { display: none }</style>",
+  '<form action="/api"><button>send</button></form>',
 ].join("\n\n");
 
 const assertSafe = (rendered: DocumentFragment) => {
@@ -16,7 +18,7 @@ const assertSafe = (rendered: DocumentFragment) => {
   assert.strictEqual(rendered.querySelector("code")?.textContent, "code");
   assert.ok(rendered.querySelector('a[href="https://example.com/"]'));
   assert.ok(rendered.querySelector("#section"));
-  assert.strictEqual(rendered.querySelectorAll("[onerror], script, iframe, a[href^='javascript:']").length, 0);
+  assert.strictEqual(rendered.querySelectorAll("[onerror], script, iframe, style, form, a[href^='javascript:']").length, 0);
 };
 
 test("View.vue shows formatted text and drops scripts", async () => {

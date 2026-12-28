@@ -19,7 +19,7 @@ https://github.com/receptron/GUIChatPluginTemplate/blob/main/CLAUDE.md
 ### Dependencies
 - `gui-chat-protocol`: Core protocol for GUI Chat plugins
 - `marked`: Turns Markdown into HTML
-- `dompurify`: Cleans the HTML that `marked` produces. Use `renderMarkdown` for anything shown with `v-html`
+- `dompurify`: Cleans the HTML that `marked` produces. Use `renderMarkdown` for anything shown with `v-html`. The build keeps it and `marked` external, so both must stay in `dependencies`
 
 ## Updating This Document
 
