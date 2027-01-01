@@ -38,7 +38,7 @@
     "format:check": "prettier --check \"{src,demo,tests}/**/*.{ts,tsx,vue,json,css}\" \"*.{ts,js,json}\""
   },
   "resolutions": {
-    "minimatch": "^11.0.5",
+    "minimatch": "^11.0.33",
     "glob": "^15.0.21"
   },
   "dependencies": {
